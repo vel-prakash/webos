@@ -1,2 +1,2 @@
 # webos
-a cool web site but it is os
+a cool website but it is os
