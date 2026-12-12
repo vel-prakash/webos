@@ -22,9 +22,14 @@
         <div  class="bar-outer">
             <div class="bar-inner">
                 <div class="dot"></div>
-                <div class="">dot</div>
-                <div class="">dot</div>
+                <div class="dot"></div>
+                <div class="dot"></div>
           </div>
+        </div>
+        <div class="footer-words">
+            <span>Copyright &copy; Microsoft Corporation</span>
+            <span>Microsoft</span>
+        </div>
         </div>
         <div id="screen2" class="box">
            <div class="blue-top"></div>
@@ -46,13 +51,43 @@
       <div class="middle-stick"></div>
       <div class="side2">
 <div class="profile" id="userCard" onclick="showPassword()">
-    <div class="">
+    <div class="pic">♟️</div>
+    <div class="name-side">
+            <span class="name">Administrator</span>
+            <span class="hint" id="hintText">Click to log on</span>
+    </div>
+</div>
+<div class="pass-div hidden" id="passDiv">
+    <label >Type your password (or leave blank):</label>
+    <div class="pass-line">
+        <input type="password" id="myPass" placeholder="Password">
+        <button onclick="loginNow()">&rarr;</button>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="line2"></div>
+    <div class="blue-bottom">
+        <button class="off-btn" onclick="bootAgain()">
+            <span class="power">⏻</span> Turn off computer
+        </button>
+        <p class="info-text">After you log on, you can add or change accounts. <br> Just go to control Panel and click User Accounts.</p>
+    </div>
+</div>
 
+<div id="screen3" class="box">
+    <div class="blue-top"></div>
+    <div class="line1"></div>
+
+    <div class="welcome-mid">
+      <h1 class="big-welcome">welcome</h1>
+      <p class="wait-text" id="waitText">Loading your personal settings...</p>
     </div>
 
-</div>
-      </div>
-        </div>
-        </div>
+    <div class="line2"></div>
+    <div class="blue-bottom"></div>
+  </div>
+
+<script src="server.js"></script>
     </body>
 </html>
