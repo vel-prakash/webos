@@ -69,7 +69,7 @@
     <div class="line2"></div>
     <div class="blue-bottom">
         <button class="off-btn" onclick="bootAgain()">
-            <span class="power">⏻</span> Turn off computer
+            <span class="power"></span> Turn off computer
         </button>
         <p class="info-text">After you log on, you can add or change accounts. <br> Just go to control Panel and click User Accounts.</p>
     </div>
@@ -87,7 +87,65 @@
     <div class="line2"></div>
     <div class="blue-bottom"></div>
   </div>
+ <div id="screen4" class="box" onclick="hideStartMenu()">
+    <div class="icons-list">
+        <div class="single-icon" ondblclick="showWin('comWin')">
+            <div class="big-emoji"></div>
+            <span>My Computer</span>
+        </div>
+        <div class="single-icon" ondblclick="showWin('noteWin')">
+        <div class="big-emoji"></div>
+        <span>Notepad</span>
+      </div>
+      <div class="single-icon">
+        <div class="big-emoji"></div>
+        <span>Recycle Bin</span>
+      </div>
+    </div>
+ </div>
+ <div class="win-box hidden" id="noteWin" style="top: 80px; left:160px;">
+    <div class="top-strip" id="noteDrag">
+        <span>Untitled - Notepad</span>
+        <div class="win-btns">
+            <button class="mini-btn">_</button>
+            <button class="mini-btn">□</button>
+            <button class="mini-btn">X</button>
+        </div>
+    </div>
+    <div class="options-bar">
+        <span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span>
+      </div>
+      <textarea class="typing-area" placeholder="Welcome to Windows XP! Type here..."></textarea>
+ </div>
+ <div  class="win-box hidden" id="compWin" style="top: 120px; left:240px">
+    <div class="top-strip" id="compDrag">
+        <span>My Computer</span>
+        <div class="win-btns">
+            <button class="mini-btn">_</button>
+            <button  class="mini-btn">□</button>
+            <button class="mini-btn red-x" onclick="hideWin('compWin')">✕</button>
+        </div>
+    </div>
+    <div class="inside-win">
+        <h4>Hard Disk Drives</h4>
+        <div class="disk">Local Disk (C:) — 37.2 GB free of 40.0 GB</div>
+        <h4>Devices with Removable Storage</h4>
+        <div>CD Drive (D:)</div>
+    </div>
+ </div>
+<div class="menu-popup hidden" id="menuPopup" onclick="event.stopPropagation()">
+<div class="menu-head">
+    <div class="pic small-pic">image</div>
+    <span>Administrator</span>
+</div>
+<div class="menu-center">
+    <div class="col1">
+        <div class="item" onclick="showWin('noteWin')"><b>Notepad</b></div>
+        <div class="item" onclick="showWin('comWin')"><b>My computer</b></div>
+    </div>
 
+</div>
+</div>
 <script src="server.js"></script>
     </body>
 </html>

@@ -46,3 +46,49 @@ function bootAgain(){
         goScreen(2);
     },4000);
 }
+
+function goLogin() {
+    hideStartMenu();
+    goScreen(2);
+}
+
+function toggleMenu(e) {
+    e.stopPropagation();
+    var menu = document.getElementById("menuPopup");
+    menu.classList.toggle("hidden");
+}
+
+function hideStartMenu() {
+  document.getElementById("menuPopup").classList.add("hidden");
+}
+
+
+var layer = 10;
+
+function showWin(id) {
+  var win = document.getElementById(id);
+  win.classList.remove("hidden");
+  layer++;
+  win.style.zIndex = layer;
+  hideStartMenu();
+}
+
+function hideWin(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+function dragBox(boxId,barID) {
+    var box = document.getElementById(boxId);
+    var bar = document.getElementById(barId);
+    var moving = false;
+    var x = 0;
+    var y = 0;
+
+    box.onmousedown = function () {
+        layer++;
+        box.style.zIndex = layer;
+    };
+    bar.onmousedown = function (e) {
+        moving = true;
+    }
+}
