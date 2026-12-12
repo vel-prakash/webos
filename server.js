@@ -77,7 +77,7 @@ function hideWin(id) {
   document.getElementById(id).classList.add("hidden");
 }
 
-function dragBox(boxId,barID) {
+function dragBox(boxId,barId) {
     var box = document.getElementById(boxId);
     var bar = document.getElementById(barId);
     var moving = false;
@@ -90,5 +90,55 @@ function dragBox(boxId,barID) {
     };
     bar.onmousedown = function (e) {
         moving = true;
-    }
+        x= e.clientX - box.offsetLeft;
+        y= e.clientY- box.offsetTop;
+    };
+
+    document.addEventListener("mousemove",function(e){
+        if(moving == true){
+            box.style.left = (e.clientX - x) + "px";
+            box.style.top = (e.clientY - y) + "px";
+        }
+    });
+    document.addEventListener("mouseup",function(){
+        moving = false;
+    });
+
 }
+dragBox("noteWin", "noteDrag");
+dragBox("compWin", "compDrag");
+
+function playMusic() {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var tones = [311.13, 466.16, 622.25, 932.33, 698.46, 932.33];
+    var delays = [0, 0.22, 0.44, 0.66, 0.95, 1.25];
+
+    for (var i = 0; i < tones.length; i++) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(tones[i], ctx.currentTime + delays[i]);
+
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + delays[i]);
+      gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + delays[i] + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delays[i] + 1.8);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delays[i]);
+      osc.stop(ctx.currentTime + delays[i] + 1.9);
+    }
+  } catch (e) {
+    console.log("No audio");
+  }
+}
+
+function showClock() {
+    var d= new Date();
+    var t = d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+    document.getElementById("myClock").innerText = t;
+}
+
+setInterval(showClock,1000);
+showClock();

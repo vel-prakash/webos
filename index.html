@@ -89,7 +89,7 @@
   </div>
  <div id="screen4" class="box" onclick="hideStartMenu()">
     <div class="icons-list">
-        <div class="single-icon" ondblclick="showWin('comWin')">
+        <div class="single-icon" ondblclick="showWin('compWin')">
             <div class="big-emoji"></div>
             <span>My Computer</span>
         </div>
@@ -102,14 +102,14 @@
         <span>Recycle Bin</span>
       </div>
     </div>
- </div>
+ 
  <div class="win-box hidden" id="noteWin" style="top: 80px; left:160px;">
     <div class="top-strip" id="noteDrag">
         <span>Untitled - Notepad</span>
         <div class="win-btns">
             <button class="mini-btn">_</button>
             <button class="mini-btn">□</button>
-            <button class="mini-btn">X</button>
+            <button class="mini-btn"onclick="hideWin('noteWin')">X</button>
         </div>
     </div>
     <div class="options-bar">
@@ -130,7 +130,7 @@
         <h4>Hard Disk Drives</h4>
         <div class="disk">Local Disk (C:) — 37.2 GB free of 40.0 GB</div>
         <h4>Devices with Removable Storage</h4>
-        <div>CD Drive (D:)</div>
+        <div class="disk">CD Drive (D:)</div>
     </div>
  </div>
 <div class="menu-popup hidden" id="menuPopup" onclick="event.stopPropagation()">
@@ -143,8 +143,31 @@
         <div class="item" onclick="showWin('noteWin')"><b>Notepad</b></div>
         <div class="item" onclick="showWin('comWin')"><b>My computer</b></div>
     </div>
-
+    <div class="col2">
+          <div class="item"> My Documents</div>
+          <div class="item">My Pictures</div>
+          <div class="item"> My Music</div>
+          <hr>
+          <div class="item"> Control Panel</div>
+        </div>
 </div>
+<div class="menu-foot">
+        <button onclick="goLogin()"> Log Off</button>
+        <button onclick="bootAgain()"> Turn Off Computer</button>
+      </div>
+</div>
+<div class="bottom-strip">
+      <button class="start" onclick="toggleMenu(event)">
+        <span>❖</span> start
+      </button>
+      <div class="middle-space"></div>
+      <div class="right-tray">
+        <span>placeholder</span>
+        <span>placeholder</span>
+        <span id="myClock">12:00 PM</span>
+      </div>
+    </div>
+  </div>
 </div>
 <script src="server.js"></script>
     </body>
